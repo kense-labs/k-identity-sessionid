@@ -20,5 +20,16 @@ fn main() {
     // 03: isolated replay
     let r2 = identity_sessionid::rotate_session(rec, "sid_rotated_000002", "sid_rotated_000003", 499, 100);
     assert(r2.ok && r2.generation == 3);
+    // diagnostic coverage
+    assert(identity_sessionid::sessionid_diagnostic(0) == "ok");
+    assert(identity_sessionid::sessionid_diagnostic(1) == "session_revoked_or_expired");
+    assert(identity_sessionid::sessionid_diagnostic(2) == "current_session_mismatch");
+    assert(identity_sessionid::sessionid_diagnostic(3) == "weak_or_invalid_new_session_id");
+    assert(identity_sessionid::sessionid_diagnostic(4) == "session_id_reuse_rejected");
+    assert(identity_sessionid::sessionid_diagnostic(99) == "unknown_sessionid_error");
+    assert(identity_sessionid::sessionid_diagnostic(-1) == "unknown_sessionid_error");
+    // edge coverage
+    let e5 = identity_sessionid::rotate_session(rec, "wrong_presented_id", "sid_rotated_000004", 210, 300);
+    assert(!e5.ok && e5.rc == 2 && identity_sessionid::sessionid_diagnostic(e5.rc) == "current_session_mismatch");
     print("E2E OK");
 }
