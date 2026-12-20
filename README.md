@@ -1,6 +1,6 @@
 # k-identity-sessionid
 
-K0485 · 会话标识管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0485 · 会话标识管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 会话标识轮换管理：防会话固定攻击（新旧 ID 必须不同且高熵 >=16 字节）、代数递增及过期校验。
 
@@ -11,7 +11,7 @@ K0485 · 会话标识管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_sessionid;`：
 
 ```sh
-k add kense-labs/k-identity-sessionid --version "^0.1.0"
+k add kense-labs/k-identity-sessionid --version "^0.1.1"
 k lock
 k audit
 ```
