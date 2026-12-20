@@ -1,0 +1,8 @@
+{
+  "scope": "会话标识轮换管理：防会话固定攻击（新旧 ID 必须不同且高熵 >=16 字节）、代数递增及过期校验。",
+  "domain": "有效与短会话 ID、复用旧 ID 拒绝、代数边界及过期时刻组合。",
+  "mutant": [
+    "new_hash == st.active_hash",
+    "new_hash != st.active_hash"
+  ]
+}
