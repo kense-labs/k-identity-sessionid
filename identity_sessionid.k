@@ -1,6 +1,6 @@
 namespace identity_sessionid;
 import std;
-import .internal.core;
+import .internal.identity_sessionid_core;
 
 struct SessionRecord {
     active_hash: u64  = 0,
@@ -19,7 +19,7 @@ struct RotateResult {
 
 fn new_record(init_id: const u8[:], now_sec: i64, ttl_sec: i64) -> SessionRecord {
     return SessionRecord {
-        active_hash: core::hash_id(init_id),
+        active_hash: identity_sessionid_core::hash_id(init_id),
         prev_hash:   0,
         generation:  1,
         expires_at:  now_sec + ttl_sec,
@@ -46,13 +46,13 @@ fn rotate_session(
     if st.revoked || now_sec >= st.expires_at || ttl_sec <= 0 {
         return RotateResult { ok: false, rc: 1, generation: st.generation, expires_at: st.expires_at };
     }
-    if core::hash_id(presented_id) != st.active_hash {
+    if identity_sessionid_core::hash_id(presented_id) != st.active_hash {
         return RotateResult { ok: false, rc: 2, generation: st.generation, expires_at: st.expires_at };
     }
-    if !core::valid_sid(new_id) {
+    if !identity_sessionid_core::valid_sid(new_id) {
         return RotateResult { ok: false, rc: 3, generation: st.generation, expires_at: st.expires_at };
     }
-    let new_hash = core::hash_id(new_id);
+    let new_hash = identity_sessionid_core::hash_id(new_id);
     if new_hash == st.active_hash || new_hash == st.prev_hash {
         return RotateResult { ok: false, rc: 4, generation: st.generation, expires_at: st.expires_at };
     }

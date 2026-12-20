@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_sessionid_core;
 import std;
 
 fn valid_sid(s: const u8[:]) -> bool {
