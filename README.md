@@ -1,9 +1,35 @@
 # k-identity-sessionid
 
-**规划中 · Planned** · K0485 · P2 · [MIT](LICENSE)
+K0485 · 会话标识管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的会话标识管理库，属于「网络服务 / 身份与授权」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+会话标识轮换管理：防会话固定攻击（新旧 ID 必须不同且高熵 >=16 字节）、代数递增及过期校验。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/identity.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`identity_sessionid.k`](identity_sessionid.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_sessionid;`：
+
+```sh
+k add kense-labs/k-identity-sessionid --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](identity_sessionid.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：有效与短会话 ID、复用旧 ID 拒绝、代数边界及过期时刻组合。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
