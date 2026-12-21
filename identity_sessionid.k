@@ -17,7 +17,7 @@ struct RotateResult {
     expires_at: i64  = 0,
 }
 
-fn new_record(init_id: const u8[:], now_sec: i64, ttl_sec: i64) -> SessionRecord {
+inline fn new_record(init_id: const u8[:], now_sec: i64, ttl_sec: i64) -> SessionRecord {
     return SessionRecord {
         active_hash: identity_sessionid_core::hash_id(init_id),
         prev_hash:   0,
@@ -27,7 +27,7 @@ fn new_record(init_id: const u8[:], now_sec: i64, ttl_sec: i64) -> SessionRecord
     };
 }
 
-fn sessionid_diagnostic(rc: i64) -> const u8[:] {
+inline fn sessionid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "session_revoked_or_expired"; }
     if rc == 2 { return "current_session_mismatch"; }
@@ -36,7 +36,7 @@ fn sessionid_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_sessionid_error";
 }
 
-fn rotate_session(
+inline fn rotate_session(
     st:           SessionRecord&,
     presented_id: const u8[:],
     new_id:       const u8[:],
